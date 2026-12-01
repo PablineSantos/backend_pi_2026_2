@@ -4,7 +4,7 @@ API Spring Boot do Museu Interativo da Computação.
 
 ## Como executar
 
-Requisitos: Java 21 e PostgreSQL em execução na porta 5432, com o banco `pi_2026` criado.
+Requisitos: Java 25 e PostgreSQL em execução na porta 5432, com o banco `pi_2026` criado.
 
 Configure as variáveis de ambiente:
 
