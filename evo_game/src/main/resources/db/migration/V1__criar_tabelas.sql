@@ -1,0 +1,11 @@
+CREATE TABLE jogador (
+    id BIGSERIAL PRIMARY KEY,
+    nome VARCHAR(30) NOT NULL UNIQUE
+);
+
+CREATE TABLE placar (
+    id BIGSERIAL PRIMARY KEY,
+    jogador_id BIGINT NOT NULL REFERENCES jogador (id) ON DELETE CASCADE,
+    pontuacao INTEGER NOT NULL CHECK (pontuacao >= 0),
+    data_hora TIMESTAMP WITH TIME ZONE NOT NULL
+);

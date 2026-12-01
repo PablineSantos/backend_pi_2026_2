@@ -1,6 +1,13 @@
 # backend_pi_2026_2
 
-API Spring Boot do Museu Interativo da Computação.
+API Spring Boot de um jogo estilo arcade. Guarda os jogadores, as partidas de cada um e um ranking com as estatísticas.
+
+## Escopo
+
+- Cada jogador tem um id e um nome único, sem diferenciar maiúsculas e minúsculas.
+- Cada partida registrada gera um placar, com moedas, tempo e conquistas.
+- Um jogador pode ter várias partidas.
+- O ranking mostra os jogadores com as estatísticas das partidas.
 
 ## Como executar
 
@@ -30,21 +37,32 @@ cd evo_game
 
 ## Endpoints
 
-Os endpoints abaixo estão planejados e ainda não foram implementados.
-
 | Método | Caminho | Descrição | Respostas |
 |---|---|---|---|
-| POST | /api/sessoes | Abre uma sessão | 201, 400 |
-| POST | /api/interacoes | Registra um evento | 201, 400, 404 |
-| POST | /api/interacoes/lote | Registra vários eventos | 201, 400 |
-| GET | /api/interacoes?sessao=&tipo= | Consulta interações | 200 |
-| GET | /api/relatorios/resumo | Contagem por tipo, período e eixo | 200 |
+| POST | /api/jogadores | Cadastra um jogador com nome único | 201, 400, 409 |
+| GET | /api/jogadores | Lista os jogadores | 200 |
+| GET | /api/jogadores/{id} | Consulta um jogador | 200, 404 |
+| PUT | /api/jogadores/{id} | Altera o nome de um jogador | 200, 400, 404, 409 |
+| DELETE | /api/jogadores/{id} | Remove um jogador e seus placares | 204, 404 |
+| POST | /api/jogadores/{id}/placares | Registra o placar de uma partida | 201, 400, 404 |
+| GET | /api/jogadores/{id}/placares | Lista as partidas de um jogador | 200, 404 |
+| GET | /api/placares/{id} | Consulta um placar | 200, 404 |
+| PUT | /api/placares/{id} | Altera os dados de um placar | 200, 400, 404 |
+| DELETE | /api/placares/{id} | Remove um placar | 204, 404 |
+
+O ranking ainda não foi implementado.
 
 ## Modelo de dados
 
-Cada interação registra:
+Jogador:
 
-- data e hora
-- tipo de evento
-- tela ou fase
-- sessão
+- id
+- nome (único, sem diferenciar maiúsculas e minúsculas)
+
+Placar (uma partida):
+
+- id
+- jogador
+- moedas (inteiro, maior ou igual a zero)
+- tempo (inteiro em segundos, maior ou igual a zero)
+- conquistas (lista de textos)
