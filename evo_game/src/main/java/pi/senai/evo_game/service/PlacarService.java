@@ -28,7 +28,7 @@ public class PlacarService {
     public PlacarResponse criar(Long jogadorId, PlacarRequest request) {
         Jogador jogador = jogadores.findById(jogadorId)
                 .orElseThrow(() -> new NaoEncontradoException("Jogador " + jogadorId + " não encontrado"));
-        Placar placar = new Placar(jogador, request.moedas(), request.tempo(), request.conquistas());
+        Placar placar = new Placar(jogador, request.moedas(), request.tempo(), request.mortes(), request.conquistas());
         return PlacarResponse.from(placares.save(placar));
     }
 
@@ -50,6 +50,7 @@ public class PlacarService {
         Placar placar = encontrar(id);
         placar.setMoedas(request.moedas());
         placar.setTempo(request.tempo());
+        placar.setMortes(request.mortes());
         placar.setConquistas(request.conquistas());
         return PlacarResponse.from(placar);
     }

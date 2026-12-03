@@ -33,6 +33,9 @@ public class Placar {
     @Column(nullable = false)
     private int tempo;
 
+    @Column(nullable = false)
+    private int mortes;
+
     @ElementCollection
     @CollectionTable(name = "placar_conquista", joinColumns = @JoinColumn(name = "placar_id"))
     @Column(name = "conquista", nullable = false, length = 100)
@@ -41,10 +44,11 @@ public class Placar {
     protected Placar() {
     }
 
-    public Placar(Jogador jogador, int moedas, int tempo, List<String> conquistas) {
+    public Placar(Jogador jogador, int moedas, int tempo, int mortes, List<String> conquistas) {
         this.jogador = jogador;
         this.moedas = moedas;
         this.tempo = tempo;
+        this.mortes = mortes;
         this.conquistas = new ArrayList<>(conquistas);
     }
 
@@ -70,6 +74,14 @@ public class Placar {
 
     public void setTempo(int tempo) {
         this.tempo = tempo;
+    }
+
+    public int getMortes() {
+        return mortes;
+    }
+
+    public void setMortes(int mortes) {
+        this.mortes = mortes;
     }
 
     public List<String> getConquistas() {
