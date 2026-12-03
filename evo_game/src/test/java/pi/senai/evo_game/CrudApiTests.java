@@ -86,13 +86,14 @@ class CrudApiTests {
 
         mvc.perform(post("/api/jogadores/" + jogadorId + "/placares")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"moedas\":100,\"tempo\":30,\"conquistas\":[\"primeira\"]}"))
+                        .content("{\"moedas\":100,\"tempo\":30,\"mortes\":2,\"conquistas\":[\"primeira\"]}"))
                 .andExpect(status().isCreated());
 
         mvc.perform(get("/api/jogadores/" + jogadorId + "/placares"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].moedas").value(100))
                 .andExpect(jsonPath("$[0].tempo").value(30))
+                .andExpect(jsonPath("$[0].mortes").value(2))
                 .andExpect(jsonPath("$[0].conquistas[0]").value("primeira"));
     }
 
@@ -102,7 +103,27 @@ class CrudApiTests {
 
         mvc.perform(post("/api/jogadores/" + jogadorId + "/placares")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"moedas\":-1,\"tempo\":30}"))
+                        .content("{\"moedas\":-1,\"tempo\":30,\"mortes\":0}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void placarComMortesNegativasRetornaBadRequest() throws Exception {
+        long jogadorId = criarJogador(nomeUnico());
+
+        mvc.perform(post("/api/jogadores/" + jogadorId + "/placares")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"moedas\":10,\"tempo\":30,\"mortes\":-1}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void placarSemMortesRetornaBadRequest() throws Exception {
+        long jogadorId = criarJogador(nomeUnico());
+
+        mvc.perform(post("/api/jogadores/" + jogadorId + "/placares")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"moedas\":10,\"tempo\":30}"))
                 .andExpect(status().isBadRequest());
     }
 
@@ -112,7 +133,7 @@ class CrudApiTests {
 
         mvc.perform(post("/api/jogadores/" + jogadorId + "/placares")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"moedas\":2.9,\"tempo\":30}"))
+                        .content("{\"moedas\":2.9,\"tempo\":30,\"mortes\":0}"))
                 .andExpect(status().isBadRequest());
     }
 
@@ -149,7 +170,7 @@ class CrudApiTests {
     private long criarPlacar(long jogadorId) throws Exception {
         String corpo = mvc.perform(post("/api/jogadores/" + jogadorId + "/placares")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"moedas\":10,\"tempo\":5,\"conquistas\":[]}"))
+                        .content("{\"moedas\":10,\"tempo\":5,\"mortes\":0,\"conquistas\":[]}"))
                 .andReturn()
                 .getResponse()
                 .getContentAsString();

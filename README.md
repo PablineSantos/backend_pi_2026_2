@@ -65,4 +65,5 @@ Placar (uma partida):
 - jogador
 - moedas (inteiro, maior ou igual a zero)
 - tempo (inteiro em segundos, maior ou igual a zero)
+- mortes (inteiro, maior ou igual a zero)
 - conquistas (lista de textos)
