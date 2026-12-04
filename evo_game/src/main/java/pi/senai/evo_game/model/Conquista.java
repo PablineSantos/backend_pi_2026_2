@@ -5,9 +5,9 @@ import java.util.Arrays;
 public enum Conquista {
 
     HELLO_WORLD("Hello, World!", "Pegar o primeiro artefato", Raridade.COMUM),
-    CURADOR_DO_SILICIO("Curador do Silício", "Pegar os 10 artefatos (incluindo os 4 marcos brasileiros)", Raridade.EPICA),
+    CURADOR_DO_SILICIO("Curador do Silício", "Pegar os 14 artefatos (incluindo os 4 marcos brasileiros)", Raridade.EPICA),
     VISITA_GUIADA("Visita Guiada", "Ler a primeira ficha do museu", Raridade.COMUM),
-    RTFM("RTFM: Leu o Manual Inteiro", "Ler as 21 fichas do museu (artefatos e eras)", Raridade.RARA),
+    RTFM("RTFM: Leu o Manual Inteiro", "Ler as 25 fichas do museu (artefatos e eras)", Raridade.RARA),
     UPTIME_99_9("Uptime 99.9%", "Atravessar um setor inteiro sem morrer", Raridade.RARA),
     KERNEL_PANIC_ZERO("Kernel Panic Zero", "Terminar o jogo sem morrer nenhuma vez", Raridade.EPICA),
     CTRL_ALT_DEL("Ctrl+Alt+Del", "Morrer 10 vezes numa mesma partida", Raridade.COMUM),
