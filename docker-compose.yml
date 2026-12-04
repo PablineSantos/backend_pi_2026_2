@@ -1,0 +1,33 @@
+# Sobe o banco (PostgreSQL) e a API juntos:  docker compose up -d --build
+# API em http://localhost:8080  ·  banco exposto na 5433 (a 5432 costuma ser de um PostgreSQL instalado na máquina)
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: pi_2026
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pi-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pi_2026"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./evo_game
+    environment:
+      POSTGRES_URL: jdbc:postgresql://db:5432/pi_2026
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pi-db:
