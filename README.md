@@ -9,6 +9,20 @@ API Spring Boot de um jogo estilo arcade. Guarda os jogadores, as partidas de ca
 - Um jogador pode ter várias partidas.
 - O ranking mostra os jogadores com as estatísticas das partidas.
 
+## Como executar com Docker (mais fácil)
+
+Requisito: Docker Desktop aberto. Na raiz do repositório:
+
+```
+docker compose up -d --build
+```
+
+Sobe o PostgreSQL (com o banco `pi_2026`) e a API em http://localhost:8080. As tabelas são criadas na primeira subida e os dados ficam salvos no volume `pi-db`.
+
+- O banco fica exposto na porta **5433**, para não brigar com um PostgreSQL já instalado na máquina (que usa a 5432).
+- Porta 8080 ocupada? Use outra: `API_PORT=8081 docker compose up -d`.
+- Ver os logs: `docker compose logs -f api` · Desligar: `docker compose down` (os dados continuam; `down -v` apaga tudo).
+
 ## Como executar
 
 Requisitos: Java 25 e PostgreSQL em execução na porta 5432, com o banco `pi_2026` criado.
