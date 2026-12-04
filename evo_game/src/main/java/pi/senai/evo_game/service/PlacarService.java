@@ -26,7 +26,7 @@ public class PlacarService {
         this.jogadores = jogadores;
     }
 
-    @Transactional
+  @Transactional
     public PlacarResponse criar(Long jogadorId, PlacarRequest request) {
         Jogador jogador = jogadores.findById(jogadorId)
                 .orElseThrow(() -> new NaoEncontradoException("Jogador " + jogadorId + " não encontrado"));
@@ -34,7 +34,7 @@ public class PlacarService {
         Placar placar = new Placar(jogador, request.moedas(), request.tempo(), request.mortes(), request.conquistas());
         return PlacarResponse.from(placares.save(placar));
     }
-
+  
     @Transactional(readOnly = true)
     public List<PlacarResponse> listarDoJogador(Long jogadorId) {
         if (!jogadores.existsById(jogadorId)) {

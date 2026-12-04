@@ -152,6 +152,7 @@ class CrudApiTests {
             int mortesProximo = ranking.get(i + 1).get("mortes").asInt();
             assertTrue(tempoAtual < tempoProximo || (tempoAtual == tempoProximo && mortesAtual <= mortesProximo));
         }
+               
     }
 
     @Test
