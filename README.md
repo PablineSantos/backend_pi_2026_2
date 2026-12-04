@@ -49,8 +49,10 @@ cd evo_game
 | GET | /api/placares/{id} | Consulta um placar | 200, 404 |
 | PUT | /api/placares/{id} | Altera os dados de um placar | 200, 400, 404 |
 | DELETE | /api/placares/{id} | Remove um placar | 204, 404 |
+| GET | /api/jogadores/{id}/conquistas | Lista todas as conquistas, marcando as que o jogador conseguiu | 200, 404 |
+| GET | /api/ranking | Lista as partidas ordenadas por tempo (menor primeiro) e depois por mortes (menor primeiro) | 200 |
 
-O ranking ainda não foi implementado.
+As conquistas válidas estão no catálogo fixo da aplicação (`model/Conquista.java`). Um placar só aceita códigos desse catálogo, como `HELLO_WORLD` ou `KERNEL_PANIC_ZERO`.
 
 ## Modelo de dados
 
