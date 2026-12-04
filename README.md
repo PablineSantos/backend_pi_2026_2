@@ -22,6 +22,16 @@ Sobe o PostgreSQL (com o banco `pi_2026`) e a API em http://localhost:8080. As t
 - O banco fica exposto na porta **5433**, para não brigar com um PostgreSQL já instalado na máquina (que usa a 5432).
 - Porta 8080 ocupada? Use outra: `API_PORT=8081 docker compose up -d`.
 - Ver os logs: `docker compose logs -f api` · Desligar: `docker compose down` (os dados continuam; `down -v` apaga tudo).
+## Publicar no Render (com banco no Neon)
+
+1. **Neon** (neon.tech): crie um projeto e copie a connection string do PostgreSQL.
+2. **Render**: New > Blueprint, escolha este repositório (usa o `render.yaml`). Preencha:
+   - `POSTGRES_URL`: `jdbc:postgresql://<host do Neon>/<banco>?sslmode=require` (a string do Neon sem usuário e senha, com `jdbc:` na frente)
+   - `POSTGRES_USER` e `POSTGRES_PASSWORD`: usuário e senha do Neon
+   - `CORS_ORIGINS`: endereço do front (vários separados por vírgula; aceita curinga, ex.: `https://*.onrender.com`)
+3. As tabelas são criadas pelo Flyway na primeira subida. A porta vem da variável `PORT` do Render.
+
+No plano grátis a API dorme após ~15 min sem acesso; a primeira chamada depois disso leva uns 30–50 s.
 
 ## Como executar
 
