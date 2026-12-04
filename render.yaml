@@ -1,0 +1,18 @@
+# Blueprint do Render: cria a API a partir deste repositório (New > Blueprint).
+# Os valores marcados com sync: false são pedidos no painel na hora de criar.
+services:
+  - type: web
+    name: eras-api
+    runtime: docker
+    rootDir: evo_game
+    plan: free
+    healthCheckPath: /api/ranking
+    envVars:
+      - key: POSTGRES_URL       # jdbc:postgresql://<host do Neon>/<banco>?sslmode=require
+        sync: false
+      - key: POSTGRES_USER
+        sync: false
+      - key: POSTGRES_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS       # endereço do front, ex.: https://eras.onrender.com
+        sync: false

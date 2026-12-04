@@ -9,6 +9,17 @@ API Spring Boot de um jogo estilo arcade. Guarda os jogadores, as partidas de ca
 - Um jogador pode ter várias partidas.
 - O ranking mostra os jogadores com as estatísticas das partidas.
 
+## Publicar no Render (com banco no Neon)
+
+1. **Neon** (neon.tech): crie um projeto e copie a connection string do PostgreSQL.
+2. **Render**: New > Blueprint, escolha este repositório (usa o `render.yaml`). Preencha:
+   - `POSTGRES_URL`: `jdbc:postgresql://<host do Neon>/<banco>?sslmode=require` (a string do Neon sem usuário e senha, com `jdbc:` na frente)
+   - `POSTGRES_USER` e `POSTGRES_PASSWORD`: usuário e senha do Neon
+   - `CORS_ORIGINS`: endereço do front (vários separados por vírgula; aceita curinga, ex.: `https://*.onrender.com`)
+3. As tabelas são criadas pelo Flyway na primeira subida. A porta vem da variável `PORT` do Render.
+
+No plano grátis a API dorme após ~15 min sem acesso; a primeira chamada depois disso leva uns 30–50 s.
+
 ## Como executar
 
 Requisitos: Java 25 e PostgreSQL em execução na porta 5432, com o banco `pi_2026` criado.
